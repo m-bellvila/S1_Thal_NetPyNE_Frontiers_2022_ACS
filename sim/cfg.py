@@ -4,7 +4,7 @@ cfg.py
 Simulation configuration for S1-thalamus model (using NetPyNE)
 This file has sim configs as well as specification for parameterized values in netParams.py 
 
-Contributors: salvadordura@gmail.com, fernandodasilvaborges@gmail.com
+Contributors: salvadordura@gmail.com, fernandodasilvaborges@gmail.com, monica.bellvila@mail.utoronto.ca
 """
 
 from netpyne import specs
@@ -328,3 +328,27 @@ if cfg.addTargetedNetStim:
                         'targetCells':      list(range(0,cfg.numOfTargetCells,1))
                         # 'targetCells':      [0,50,500,900]
                         }
+
+
+
+
+#------------------------------------------------------------------------------
+# Propofol parameters
+#------------------------------------------------------------------------------
+cfg.propofolParams = {}
+cfg.propofolParams['tau_d_GABAA_scale'] = 1.6  #scaling factor for rate of deactivation of GABAA synapses
+cfg.propofolParams['tau_r_GABAA_scale'] = 0.6  #scaling factor for rate of onset of fast desensitization of GABAA synapses
+
+
+#------------------------------------------------------------------------------
+# ACS parameters
+#------------------------------------------------------------------------------
+cfg.ACSparams = {}
+cfg.ACSparams['include'] = False
+cfg.ACSparams['amp'] = 0. #stimulation amplitude, uA
+cfg.ACSparams['freq'] = 0. #stimulation frequency, Hz
+cfg.ACSparams['stimstart'] = 0. #ms
+cfg.ACSparams['stimend'] = 0. #ms
+cfg.ACSparams['Inh_scale'] = 1.0  #morphology scaling factor for inhibitory neurons
+cfg.ACSparams['Exc_scale'] = 1.0  #morphology scaling factor for excitatory neurons
+

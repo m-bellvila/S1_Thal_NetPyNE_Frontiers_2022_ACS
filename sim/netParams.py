@@ -261,8 +261,8 @@ for syntype in syntypes:
                                          'Use': dfS6['use'][syntype]*cfg.use_frac['Inh'], # ± dfS6['useStd'][syntype]
                                          'Dep': dfS6['dep'][syntype], # ± dfS6['depStd'][syntype]  
                                          'Fac': dfS6['fac'][syntype], # ± dfS6['facStd'][syntype]
-                                         'tau_d_GABAA': dfS6['decay'][syntype], # ± dfS6['decayStd'][syntype]
-                                         'tau_r_GABAA': 0.2,   #rng.lognormal(0.2, 0.1) in synapses.hoc  
+                                         'tau_d_GABAA': dfS6['decay'][syntype]*cfg.propofolParams['tau_d_GABAA_scale'], # ± dfS6['decayStd'][syntype]
+                                         'tau_r_GABAA': 0.2*cfg.propofolParams['tau_r_GABAA_scale'],   #rng.lognormal(0.2, 0.1) in synapses.hoc  
                                          'tau_d_GABAB': 260.9,
                                          'tau_r_GABAB': 3.5,
 #                                          'GABAB_ratio': 1.0,  #=0(1):The ratio of GABAB to GABAA  ?          
@@ -272,8 +272,8 @@ for syntype in syntypes:
                                          'Use': dfS6['use'][syntype]*cfg.use_frac['Inh'], # ± dfS6['useStd'][syntype]
                                          'Dep': dfS6['dep'][syntype], # ± dfS6['depStd'][syntype]  
                                          'Fac': dfS6['fac'][syntype], # ± dfS6['facStd'][syntype]
-                                         'tau_d_GABAA': dfS6['decay'][syntype], # ± dfS6['decayStd'][syntype]
-                                         'tau_r_GABAA': 0.2,   #rng.lognormal(0.2, 0.1) in synapses.hoc  
+                                         'tau_d_GABAA': dfS6['decay'][syntype]*cfg.propofolParams['tau_d_GABAA_scale'], # ± dfS6['decayStd'][syntype]
+                                         'tau_r_GABAA': 0.2*cfg.propofolParams['tau_r_GABAA_scale'],   #rng.lognormal(0.2, 0.1) in synapses.hoc  
                                          'tau_d_GABAB': 260.9,
                                          'tau_r_GABAB': 3.5,
 #                                          'GABAB_ratio': 1.0,  #=0(1):The ratio of GABAB to GABAA   ?       
@@ -295,7 +295,7 @@ netParams.synMechParams['TC:S1'] = {'mod': 'DetAMPANMDA',
 # Spont and BG
 netParams.synMechParams['AMPA'] = {'mod':'MyExp2SynBB', 'tau1': 0.2, 'tau2': 1.74, 'e': 0}
 netParams.synMechParams['NMDA'] = {'mod': 'MyExp2SynNMDABB', 'tau1NMDA': 0.29, 'tau2NMDA': 43, 'e': 0}
-netParams.synMechParams['GABAA'] = {'mod':'MyExp2SynBB', 'tau1': 0.2, 'tau2': 8.3, 'e': -80}
+netParams.synMechParams['GABAA'] = {'mod':'MyExp2SynBB', 'tau1': 0.2*cfg.propofolParams['tau_r_GABAA_scale']*cfg.propofolParams['tau_d_GABAA_scale'], 'tau2': 8.3, 'e': -80}
 netParams.synMechParams['GABAB'] = {'mod':'MyExp2SynBB', 'tau1': 3.5, 'tau2': 260.9, 'e': -93} 
 ESynMech = ['AMPA', 'NMDA']
 ISynMech = ['GABAA', 'GABAB']
@@ -304,7 +304,7 @@ ISynMech = ['GABAA', 'GABAB']
 netParams.synMechParams['NMDA_Th']             = {'mod': 'MyExp2SynNMDABB',    'tau1NMDA': 15, 'tau2NMDA': 150,                'e': 0}
 netParams.synMechParams['AMPA_Th']             = {'mod': 'MyExp2SynBB',        'tau1': 0.05,   'tau2': 5.3, 'e': 0}
 netParams.synMechParams['GABAB_Th']            = {'mod': 'MyExp2SynBB',        'tau1': 3.5,    'tau2': 260.9,                  'e': -93} 
-netParams.synMechParams['GABAA_Th']            = {'mod': 'MyExp2SynBB',        'tau1': 0.07,   'tau2': 18.2,                   'e': -80}
+netParams.synMechParams['GABAA_Th']            = {'mod': 'MyExp2SynBB',        'tau1': 0.07*cfg.propofolParams['tau_r_GABAA_scale'],   'tau2': 18.2*cfg.propofolParams['tau_d_GABAA_scale'],                   'e': -80}
 ESynMech_Th    = ['AMPA_Th', 'NMDA_Th']
 PVSynMech_Th   = ['GABAA_Th']
 NGFSynMech_Th  = ['GABAA_Th', 'GABAB_Th']
